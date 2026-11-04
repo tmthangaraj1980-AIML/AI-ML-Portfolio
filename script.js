@@ -24,7 +24,7 @@ const projects = [
     "label": "COMPLETED · PYTHON DEBUGGING AI",
     "description": "CLI and Streamlit Python debugging assistant that runs user-supplied code, captures tracebacks and uses a local Ollama coding model to explain errors and suggest fixes; five pytest checks passed.",
     "tags": ["Python", "Streamlit", "Ollama", "Pytest"],
-    "video": "assets/videos/Python_AI_Investigator_Demo.mp4",
+    "demoPending": true,
     "image": "assets/projects/project-09.jpg"
   },
   {
@@ -173,7 +173,7 @@ function renderProjects(filter='all') {
       <div class="project-body"><div class="project-meta"><span>${escapeHTML(p.label)}</span></div>
       <h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description)}</p>
       <div class="project-tags">${p.tags.map(t=>`<span>${escapeHTML(t)}</span>`).join('')}</div>
-      <div class="project-actions">${p.video ? `<a class="project-link ppt-button" href="${encodeURI(p.video)}" target="_blank" rel="noopener noreferrer">▶ Watch Demo</a>` : `<a class="project-link ppt-button" href="${encodeURI(p.ppt)}" download>📊 PPTX ↓</a>`}<a class="project-link github-button" href="${p.repo || CONFIG.github}" target="_blank" rel="noopener noreferrer" title="${p.repo ? "Project GitHub repository" : "GitHub profile — project repository not yet confirmed"}">⌘ ${p.repo ? "GitHub" : "GitHub Profile"} ↗</a></div>
+      <div class="project-actions">${p.video ? `<a class="project-link ppt-button" href="${encodeURI(p.video)}" target="_blank" rel="noopener noreferrer">▶ Watch Demo</a>` : p.demoPending ? `<span class="demo-pending">Demo coming soon</span>` : p.ppt ? `<a class="project-link ppt-button" href="${encodeURI(p.ppt)}" download>📊 PPTX ↓</a>` : ``}<a class="project-link github-button" href="${p.repo || CONFIG.github}" target="_blank" rel="noopener noreferrer" title="${p.repo ? "Project GitHub repository" : "GitHub profile — project repository not yet confirmed"}">⌘ ${p.repo ? "GitHub" : "GitHub Profile"} ↗</a></div>
       </div>
     </article>`).join('');
 }
