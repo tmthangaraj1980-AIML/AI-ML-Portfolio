@@ -9,14 +9,23 @@ const CONFIG = {
 // Replace each empty repo value with the exact GitHub URL for that project.
 const projects = [
   {
-    "title": "MediGuide AI — LangGraph Healthcare RAG",
+    "title": "MediGuide AI — Healthcare Article-Aware RAG",
     "category": "genai",
     "label": "FEATURED · PYTHON FULL STACK + GENAI",
-    "description": "Article-aware healthcare learning assistant with FastAPI, vanilla JavaScript, FAISS semantic retrieval, LangGraph orchestration and Groq-grounded answers across 100 MedlinePlus topics. Local demo; not cloud deployed.",
-    "tags": ["FastAPI", "LangGraph", "RAG", "FAISS", "Groq", "JavaScript"],
+    "description": "Article-aware healthcare learning assistant with FastAPI, vanilla JavaScript, FAISS semantic retrieval and Groq-hosted LLM answers grounded in article content. Local demo; not cloud deployed.",
+    "tags": ["FastAPI", "RAG", "FAISS", "Groq", "JavaScript"],
     "image": "assets/projects/mediguide-ai.jpg",
     "video": "assets/videos/MediGuide_AI_Demo.mp4",
     "repo": "https://github.com/tmthangaraj1980-AIML/MediGuide-AI"
+  },
+  {
+    "title": "Python AI Investigator",
+    "category": "genai",
+    "label": "COMPLETED · PYTHON DEBUGGING AI",
+    "description": "CLI and Streamlit Python debugging assistant that runs user-supplied code, captures tracebacks and uses a local Ollama coding model to explain errors and suggest fixes; five pytest checks passed.",
+    "tags": ["Python", "Streamlit", "Ollama", "Pytest"],
+    "video": "assets/videos/Python_AI_Investigator_Demo.mp4",
+    "image": "assets/projects/project-09.jpg"
   },
   {
     "title": "AI-Based Smart Waste Segregation & Recycling Assistant",
@@ -60,8 +69,8 @@ const projects = [
   {
     "title": "Aqua Genesis — Flood Resilience Engine",
     "category": "genai",
-    "label": "AGENTIC AI",
-    "description": "Autonomous flood-mitigation concept combining agentic workflows, hydrologic digital twins and simulation.",
+    "label": "HACKATHON PARTICIPANT · AGENTIC AI",
+    "description": "JCT SDG 24-Hour Hackathon 2026 participation project exploring agentic AI workflows for flood resilience and decision support.",
     "tags": [
       "Agentic AI",
       "Digital Twin",
@@ -74,7 +83,7 @@ const projects = [
     "title": "ClearCustoms AI",
     "category": "genai",
     "label": "DOCUMENT AI",
-    "description": "In-progress automated extraction and semantic interpretation of customs and trade documents.",
+    "description": "Developed a FastAPI and Streamlit prototype to classify shipping documents, extract structured data and map invoice, airway bill and certificate fields to customs/ICEGATE-oriented JSON.",
     "tags": [
       "OCR",
       "Document AI",
@@ -113,15 +122,16 @@ const projects = [
   {
     "title": "StudyLens AI",
     "category": "genai",
-    "label": "RAG / GENERATIVE AI",
-    "description": "Document-intelligence application using retrieval-augmented generation to answer questions from uploaded documents.",
+    "label": "COMPLETED · RAG / VISION AI",
+    "description": "Completed learning assistant combining document-based RAG with vision-capable LLM analysis through Groq-hosted models to provide contextual educational explanations.",
     "tags": [
       "RAG",
       "Document Intelligence",
       "FastAPI"
     ],
     "ppt": "presentations/StudyLens AI.pptx",
-    "image": "assets/projects/project-08.jpg"
+    "image": "assets/projects/project-08.jpg",
+    "video": "assets/videos/StudyLens_AI_Demo.mp4"
   },
   {
     "title": "ThangarajAI Chatbot",
@@ -137,14 +147,15 @@ const projects = [
     "image": "assets/projects/project-09.jpg"
   },
   {
-    "title": "Urban Heat Island Prediction",
+    "title": "AeroCool-AI — Urban Heat Island Digital Twin",
     "category": "ml",
     "label": "GEOSPATIAL MACHINE LEARNING",
-    "description": "Geospatial prediction of land surface temperature from satellite and spatial features.",
+    "description": "Interactive Streamlit climate prototype using geocoding, Open-Meteo weather, satellite imagery, OpenCV color-threshold analysis, a heuristic indoor-temperature estimate, cooling simulations and a Gemini policy assistant.",
     "tags": [
       "Geospatial AI",
-      "Satellite Data",
-      "Regression"
+      "OpenCV",
+      "Streamlit",
+      "Gemini"
     ],
     "ppt": "presentations/Urban Heat Island.pptx",
     "image": "assets/projects/project-10.jpg"
@@ -152,7 +163,7 @@ const projects = [
 ];
 
 const grid = document.querySelector('#project-grid');
-console.info('Portfolio updated: MediGuide AI + AI/ML-first resume | 2026-10-29');
+console.info('Portfolio updated: refreshed project descriptions and demo entries | 2026-11-04');
 const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderProjects(filter='all') {
   const selected = projects.filter(p => filter === 'all' || p.category === filter);
