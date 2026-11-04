@@ -3,7 +3,7 @@ const CONFIG = {
   email: 'tmthangaraj1980@gmail.com',
   github: 'https://github.com/tmthangaraj1980-AIML',
   linkedin: 'https://linkedin.com/in/thangaraj-t-340169158',
-  resumePath: 'assets/resume.pdf'
+  resumePath: 'THANGARAJ T_Resume.pdf'
 };
 
 // Replace each empty repo value with the exact GitHub URL for that project.
@@ -200,7 +200,7 @@ for(const [id,url,label] of [['github-link',CONFIG.github,'GitHub'],['linkedin-l
 document.querySelectorAll('[data-resume]').forEach(link=>link.addEventListener('click',async e=>{
   // A resume is not included. This prevents a confusing 404 until the PDF is supplied.
   try{const response=await fetch(CONFIG.resumePath,{method:'HEAD'});if(!response.ok)throw new Error('missing');}
-  catch{e.preventDefault();showToast('Add your resume as assets/resume.pdf to enable this download.');}
+  catch{e.preventDefault();showToast('Add your resume as assets/THANGARAJ T_Resume.pdf to enable this download.');}
 }));
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}
 else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'));
