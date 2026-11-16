@@ -1,16 +1,40 @@
-# Thangaraj T — AI/ML Portfolio
+# Thangaraj T — AI/ML Engineer Portfolio
 
-Updated with **MediGuide AI** as the featured project, an edited local-demo MP4, screenshot thumbnail, and a new one-page Python Full-Stack + AI resume.
+Static portfolio built with HTML, CSS and vanilla JavaScript. No build step; works on GitHub Pages as-is.
 
-## Publish on GitHub Pages
+Live site: https://tmthangaraj1980-aiml.github.io/AI-ML-Portfolio/
 
-Copy the contents of this `ai_ml_portfolio/` folder into the root of your existing portfolio repository, replacing files with the same names. Commit and push. No backend is required for this static portfolio.
+## Structure
 
-The MediGuide AI video is a **recording of a locally running app**, not a deployed demo. The project card links to the recorded video and its GitHub repository.
+```
+index.html          page content (hero, summary, hackathons, skills, experience, education, contact)
+styles.css          all styling
+script.js           CONFIG, the project list, filters, navigation
+assets/             profile photo and project cover images
+presentations/      project PPTX decks and demo videos
+.nojekyll           tells GitHub Pages to serve the files untouched
+```
 
-## Important
+## Updating projects and links
 
-GitHub Pages may enforce repository/file-size limits; the edited MP4 is compressed. Check its size before committing. Resume links open the PDF in-browser.
+Open `script.js`.
 
+- `CONFIG` holds the email, GitHub and LinkedIn links, plus three empty SkillSarathi AI slots
+  (`skillSarathiDemo`, `skillSarathiRepo`, `skillSarathiLinkedInPost`). Paste the real URLs in to make
+  those buttons appear.
+- Each entry in `projects` has `repo`, `demo`, `ppt` and `video`. An empty value hides that button
+  (an empty `repo` shows "View GitHub Profile" instead), so a card never shows a link that is not real.
+- `status` is the badge text; `state` (`done`, `wip`, `info`, `concept`) only sets its colour.
 
-Resume refreshed: AI/ML Engineer first, Python Full-Stack Developer second. Cache-busted website assets.
+## Run locally
+
+Open `index.html` in a browser, or use VS Code Live Server.
+
+## Deploy
+
+Upload every file and folder in this directory to the root of the `AI-ML-Portfolio` repository,
+including `assets/`, `presentations/` and `.nojekyll`.
+
+## Contact
+
+Email: tmthangaraj1980@gmail.com · Phone / WhatsApp: +91 99520 45978
