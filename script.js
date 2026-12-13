@@ -39,7 +39,7 @@ const projects = [
     status: 'Completed', state: 'done',
     problem: 'Students lose time hunting through long study PDFs, and keyword search misses the context of a question.',
     solution: 'AI-powered document learning application that processes uploaded study materials and generates context-aware answers using LLMs and document retrieval.',
-    tags: ['Python', 'FastAPI', 'RAG', 'Groq', 'PDF processing', 'Document retrieval'],
+    tags: ['Python', 'FastAPI', 'RAG', 'FAISS', 'Groq', 'PDF processing'],
     image: 'assets/projects/project-08.jpg',
     ppt: 'presentations/StudyLens AI.pptx',
     video: 'presentations/studylens_demo_video.mp4',
@@ -51,12 +51,12 @@ const projects = [
     cats: ['genai'],
     status: 'Completed', state: 'done',
     problem: 'General chatbots answer health questions without showing where the information came from.',
-    solution: 'Healthcare knowledge assistant using MedlinePlus medical information, semantic search and retrieval-augmented generation to answer questions using trusted source content.',
-    tags: ['Python', 'FastAPI', 'SentenceTransformers', 'FAISS', 'Groq', 'HTML', 'CSS', 'JavaScript'],
+    solution: 'Article-grounded health assistant over 100 MedlinePlus articles. A LangGraph workflow retrieves passages with SentenceTransformers and FAISS, checks their relevance, then either answers through Groq or abstains when the evidence is insufficient.',
+    tags: ['Python', 'FastAPI', 'LangGraph', 'SentenceTransformers', 'FAISS', 'Groq', 'BeautifulSoup', 'JavaScript'],
     image: 'assets/projects/project-mediguide.jpg',
     ppt: '',
     video: 'presentations/MediGuideAI.mp4',
-    repo: '',
+    repo: 'https://github.com/tmthangaraj1980-AIML/MediGuide-AI',
     demo: ''
   },
   {
@@ -116,7 +116,7 @@ const projects = [
   {
     title: 'ClearCustoms AI',
     cats: ['agents'],
-    status: 'Internship project', state: 'info',
+    status: 'Internship project (FemtoSoft)', state: 'info',
     problem: 'Shipment paperwork arrives in many layouts, and re-keying it into customs systems by hand is slow and error-prone.',
     solution: 'AI-powered customs document automation application that extracts, classifies and maps shipment information into structured JSON fields for customs clearance workflows.',
     tags: ['Python', 'FastAPI', 'Streamlit', 'OCR', 'LLMs', 'Document processing'],
@@ -164,7 +164,7 @@ const projects = [
     image: 'assets/projects/project-10.jpg',
     ppt: 'presentations/Urban Heat Island.pptx',
     video: '',
-    repo: 'https://github.com/tmthangaraj1980-AIML/Urban_Heat_Island',
+    repo: '', // the Urban_Heat_Island repository URL returns 404; add it back once the repo is public
     demo: ''
   },
 
@@ -174,8 +174,8 @@ const projects = [
     cats: ['cv'],
     status: 'Completed', state: 'done',
     problem: 'Households are often unsure which waste stream an item belongs to, and English-only guidance excludes many of them.',
-    solution: 'MobileNetV2 transfer-learning waste image classification with English/Tamil recycling and disposal guidance. Works offline with no online API calls.',
-    tags: ['Python', 'MobileNetV2', 'Transfer Learning', 'TensorFlow / Keras', 'Streamlit'],
+    solution: 'EfficientNetB0 transfer-learning waste image classification with English/Tamil recycling and disposal guidance. Works offline with no online API calls. Built during an internal hackathon.',
+    tags: ['Python', 'EfficientNetB0', 'Transfer Learning', 'TensorFlow / Keras', 'Streamlit'],
     image: 'assets/projects/project-01.jpg',
     ppt: 'presentations/02_Waste_Segregation_MobileNetV2.pptx',
     video: '',
@@ -187,7 +187,7 @@ const projects = [
     cats: ['cv'],
     status: 'In development', state: 'wip',
     problem: 'Mixed waste contaminates recyclable batches, and manual sorting is slow and hazardous.',
-    solution: 'Real-time multi-class waste material detection using YOLO26 Nano across six classes, served through a FastAPI endpoint. Held-out test mAP@50 of 69.1%.',
+    solution: 'Real-time multi-class waste material detection using YOLO26 Nano across six classes, served through a FastAPI endpoint. Held-out test mAP@50 of 69.1% (mAP@50:95 of 48.9%).',
     tags: ['Python', 'Ultralytics YOLO26 Nano', 'FastAPI', 'Object detection', 'HTML / JS'],
     image: 'assets/projects/project-07.jpg',
     ppt: 'presentations/Smart Waste Detection YOLO26.pptx',
@@ -210,6 +210,32 @@ const projects = [
   },
 
   // ---------------- E. Hackathons & Innovation ----------------
+  {
+    title: 'ARAN AI / ScamIdentifier AI',
+    cats: ['hackathon', 'genai'],
+    status: 'Live demo', state: 'done',
+    problem: 'People receive scam messages and links every day and cannot easily tell whether they are safe.',
+    solution: 'Scam-protection app that checks messages, job offers and links in English, Tamil, Hindi and four more Indian languages, then explains the risk with highlighted evidence. A deterministic rule engine works offline; optional Gemini adds summaries and screenshot OCR. Built for the PromptWars × Sphoorthy Engineering College hackathon with AI-assisted coding.',
+    tags: ['Python', 'Starlette', 'Rule engine', 'Gemini API', 'Multilingual', 'Docker'],
+    image: 'assets/projects/project-aran.jpg',
+    ppt: '',
+    video: '',
+    repo: 'https://github.com/tmthangaraj1980-AIML/ScamIdentifier-AI',
+    demo: 'https://scamidentifier-ai.onrender.com'
+  },
+  {
+    title: 'VisionDokimazo AI',
+    cats: ['hackathon', 'cv'],
+    status: 'Hackathon submission', state: 'done',
+    problem: 'Multimodal models need large sets of checked visual-reasoning tasks to be evaluated fairly.',
+    solution: 'Visual task factory that generates warehouse images with questions, verifies each reference answer from the pixels, adds an answer-changing counterfactual, and evaluates multimodal models with saved results. Built for the Innodata / Hack2Skill Visual Task Factory challenge with AI-assisted coding.',
+    tags: ['Python', 'Pillow', 'Synthetic images', 'Multimodal evaluation', 'Docker'],
+    image: '',
+    ppt: '',
+    video: '',
+    repo: 'https://github.com/tmthangaraj1980-AIML/VisionDokimazo-AI',
+    demo: ''
+  },
   {
     title: 'Aqua Genesis — Flood Resilience Engine',
     cats: ['hackathon', 'agents'],
